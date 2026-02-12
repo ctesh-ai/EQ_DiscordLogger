@@ -1,0 +1,10 @@
+# EQ PVP Discord Bot Dependencies
+
+# Discord API
+discord.py>=2.3.0
+
+# Configuration
+PyYAML>=6.0
+
+# Timezone handling (optional - Python 3.9+ has zoneinfo built-in)
+pytz>=2023.3

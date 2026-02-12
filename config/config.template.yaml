@@ -1,0 +1,109 @@
+# ============================================================================
+# EQ PVP Discord Bot Configuration
+# ============================================================================
+# Copy this file to config.yaml and fill in your values.
+# Lines starting with # are comments.
+#
+# IMPORTANT: Never commit config.yaml to version control - it contains secrets!
+# ============================================================================
+
+# Discord Configuration
+# ---------------------
+# Get these values from Discord Developer Portal: https://discord.com/developers
+discord:
+  # Bot token - KEEP THIS SECRET!
+  # You can use an environment variable by prefixing with $
+  # Example: $DISCORD_BOT_TOKEN
+  token: "YOUR_BOT_TOKEN_HERE"
+
+  # Channel IDs for posting events
+  # To get channel IDs: Enable Developer Mode in Discord settings,
+  # right-click a channel, and select "Copy ID"
+  channels:
+    # Channel for NPC kill announcements (Player killed NPC)
+    npc_kills: 123456789012345678
+
+    # Channel for "Gaydar" feed (deaths to NPCs, PvP kills, suicides)
+    gaydar: 123456789012345679
+
+  # Role IDs that can use admin commands like !triggerquake, !debug, etc.
+  # Right-click a role -> Copy ID (with Developer Mode enabled)
+  admin_role_ids:
+    - 123456789012345680
+
+  # Command prefix for bot commands
+  prefix: "!"
+
+# Log Watcher Configuration
+# -------------------------
+log_watcher:
+  # Full path to your EverQuest log file
+  # Use forward slashes (/) or double backslashes (\\) on Windows
+  # Environment variables are supported: %USERPROFILE%
+  log_file_path: "C:/Users/YourUsername/EverQuest/Logs/eqlog_CharName_pq.proj.txt"
+
+  # How often to check for new log lines (seconds)
+  poll_interval: 1
+
+  # Maximum lines to process per batch
+  # Increase this for large log files (10+ MB) to speed up initial processing
+  max_batch_size: 5000
+
+# Rate Limiting Configuration
+# ---------------------------
+# Discord has rate limits - don't change these unless you know what you're doing
+rate_limiting:
+  # Maximum messages per time window per channel
+  messages_per_window: 5
+
+  # Time window in seconds
+  window_seconds: 5
+
+  # Maximum backoff time when rate limited (seconds)
+  max_backoff_seconds: 60
+
+# Database Configuration
+# ----------------------
+database:
+  # Path to events database (created automatically)
+  events_db: "data/events.db"
+
+  # Path to NPC timers database (must exist - prebuilt)
+  npc_timers_db: "data/npc_timers.db"
+
+  # How many days to keep event history
+  retention_days: 21
+
+# Checkpoint Configuration
+# ------------------------
+checkpoint:
+  # File to store log reading position (for restart recovery)
+  checkpoint_file: "data/checkpoint.json"
+
+  # How often to save checkpoint (seconds)
+  save_interval: 5
+
+# Timezone Configuration
+# ----------------------
+timezone:
+  # Timezone for displaying times in Discord messages
+  # Use IANA timezone names: https://en.wikipedia.org/wiki/List_of_tz_database_time_zones
+  display_timezone: "America/Los_Angeles"
+
+  # Timezone that the EQ log timestamps are in
+  log_timezone: "America/Los_Angeles"
+
+# Logging Configuration
+# ---------------------
+logging:
+  # Log level: DEBUG, INFO, WARNING, ERROR
+  level: "INFO"
+
+  # Log file path
+  file: "logs/bot.log"
+
+  # Maximum log file size in MB before rotation
+  max_size_mb: 10
+
+  # Number of backup log files to keep
+  backup_count: 5

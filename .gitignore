@@ -1,0 +1,43 @@
+# Configuration files with secrets
+config/config.yaml
+.env
+.env.local
+.env.*.local
+
+# Database files
+data/
+*.db
+*.db-journal
+*.db-shm
+*.db-wal
+
+# Logs
+logs/
+
+# Virtual environment
+venv/
+env/
+.venv/
+
+# Python caches
+__pycache__/
+*.py[cod]
+*$py.class
+
+# EverQuest log files
+eqlog_*.txt
+
+# IDE and editor files
+.vscode/
+.idea/
+*.swp
+*.swo
+
+# OS files
+.DS_Store
+Thumbs.db
+
+# Claude Code
+.claude/
+tmpclaude-*.cwd
+nul
